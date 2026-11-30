@@ -5,7 +5,7 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:StroyMagazin.Views"
         mc:Ignorable="d"
-        Title="Авторизация - Книжный магазин"
+        Title="Авторизация - Строительный магазин"
         Foreground="Black"
         Height="450" Width="400"
         >

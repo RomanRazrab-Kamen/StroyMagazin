@@ -31,7 +31,6 @@ namespace StroyMagazin.Views
                 {
                     CategoryComboBox.ItemsSource = db.Categories.ToList();
                     ManufacturerComboBox.ItemsSource = db.Publishers.ToList();
-                    SupplierComboBox.ItemsSource = db.Authors.ToList();
                     UnitComboBox.ItemsSource = db.Units.ToList();
                 }
             }
@@ -68,7 +67,7 @@ namespace StroyMagazin.Views
 
             CategoryComboBox.SelectedValue = _editingProduct.Category;
             ManufacturerComboBox.SelectedValue = _editingProduct.Manufacturer;
-            SupplierComboBox.SelectedValue = _editingProduct.Supplier;
+            SupplierTextBox.Text = _editingProduct.SupplierNavigation?.Name ?? string.Empty;
             UnitComboBox.SelectedValue = _editingProduct.Unit;
 
             LoadPreviewImage(_editingProduct.ImagePath);
@@ -87,7 +86,7 @@ namespace StroyMagazin.Views
             }
             catch
             {
-                ProductImagePreview.Source = new BitmapImage(new Uri("/Resources/picture.png", UriKind.Relative));
+                ProductImagePreview.Source = new BitmapImage(new Uri("/Resources/Images/picture.png", UriKind.Relative));
             }
         }
 
@@ -179,7 +178,7 @@ namespace StroyMagazin.Views
             if (string.IsNullOrWhiteSpace(NameTextBox.Text) ||
                 CategoryComboBox.SelectedValue == null ||
                 ManufacturerComboBox.SelectedValue == null ||
-                SupplierComboBox.SelectedValue == null ||
+                string.IsNullOrWhiteSpace(SupplierTextBox.Text) ||
                 UnitComboBox.SelectedValue == null)
             {
                 MessageBox.Show(
@@ -231,7 +230,7 @@ namespace StroyMagazin.Views
                     {
                         productEntity = new Product();
                         productEntity.Artikul = GenerateNextArtikul(db);
-                        db.Products.Add(productEntity);
+                        // НЕ вызывайте db.Products.Add(productEntity) здесь!
                     }
                     else
                     {
@@ -242,11 +241,22 @@ namespace StroyMagazin.Views
                     productEntity.Description = DescriptionTextBox.Text.Trim();
                     productEntity.Category = (long)CategoryComboBox.SelectedValue;
                     productEntity.Manufacturer = (long)ManufacturerComboBox.SelectedValue;
-                    productEntity.Supplier = (long)SupplierComboBox.SelectedValue;
                     productEntity.Unit = (long)UnitComboBox.SelectedValue;
                     productEntity.Price = Math.Round(price, 2);
                     productEntity.AvaibleQuantity = quantity;
                     productEntity.Sale = sale;
+
+                    // Сначала сохраняем нового поставщика (если его нет в БД)
+                    string supplierName = SupplierTextBox.Text.Trim();
+                    var supplierEntity = db.Authors.FirstOrDefault(a => a.Name.ToLower() == supplierName.ToLower());
+                    if (supplierEntity == null)
+                    {
+                        supplierEntity = new Author { Name = supplierName };
+                        db.Authors.Add(supplierEntity);
+                        db.SaveChanges();
+                    }
+                    productEntity.Supplier = supplierEntity.Id;
+
                     if (!string.IsNullOrEmpty(_selectedNewImageSourcePath))
                     {
                         string? oldImage = productEntity.Image;
@@ -257,19 +267,28 @@ namespace StroyMagazin.Views
                             DeleteOldImageFile(oldImage);
                         }
                     }
+
+                    // Добавляем новый товар в контекст ТОЛЬКО СЕЙЧАС, когда все поля заполнены
+                    if (_editingProduct == null)
+                    {
+                        db.Products.Add(productEntity);
+                    }
+
                     db.SaveChanges();
                 }
+            
                 MessageBox.Show("Данные товара успешно сохранены.", "Успех", MessageBoxButton.OK, MessageBoxImage.Information);
                 this.DialogResult = true;
                 this.Close();
             }
             catch (Exception ex)
             {
+                string errorDetails = ex.InnerException?.Message ?? ex.Message;
                 MessageBox.Show(
-                $"Ошибка при сохранении товара в базу данных:\n{ex.Message}",
-                "Ошибка БД",
-                MessageBoxButton.OK,
-                MessageBoxImage.Error);
+                    $"Ошибка при сохранении товара в базу данных:\n{errorDetails}",
+                    "Ошибка БД",
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Error);
             }
         }
         private void CancelButton_Click(object sender, RoutedEventArgs e)

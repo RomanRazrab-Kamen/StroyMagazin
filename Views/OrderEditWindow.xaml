@@ -6,7 +6,7 @@
         xmlns:local="clr-namespace:StroyMagazin.Views"
         mc:Ignorable="d"
         Title="Добавление / редактирование заказа"
-        Icon="/Resources/Icons/icon.png"
+        Icon="/Resources/Icons/icon.jpg"
         Style="{StaticResource WindowStyle}"
         WindowStartupLocation="CenterOwner"
         ResizeMode="NoResize"

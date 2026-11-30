@@ -5,8 +5,8 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:StroyMagazin.Views"
         mc:Ignorable="d"
-        Title="Список заказов — Книжный магазин"
-        Icon="/Resources/Icons/icon.png"
+        Title="Список заказов — Строительный магазин"
+        Icon="/Resources/Icons/icon.jpg"
         Style="{StaticResource WindowStyle}"
         WindowStartupLocation="CenterOwner"
         Height="650" Width="950">
@@ -20,7 +20,7 @@
         <Border Grid.Row="0" Background="{StaticResource AdditionalBackgroundBrush}" BorderBrush="{StaticResource AccentBrush}" BorderThickness="0,0,0,2" Padding="15,0">
             <Grid VerticalAlignment="Center">
                 <StackPanel Orientation="Horizontal" HorizontalAlignment="Left" VerticalAlignment="Center">
-                    <Image Source="/Resources/Icons/icon.png" Height="40" Margin="0,0,10,0"/>
+                    <Image Source="/Resources/Icons/icon.jpg" Height="40" Margin="0,0,10,0"/>
                     <TextBlock Text="Управление заказами" FontSize="20" FontWeight="Bold" VerticalAlignment="Center" Style="{StaticResource TextBlockStyle}"/>
                 </StackPanel>
 

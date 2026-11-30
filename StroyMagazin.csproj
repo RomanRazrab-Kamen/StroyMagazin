@@ -31,8 +31,8 @@
   </ItemGroup>
 
 	<ItemGroup>
-		<Resource Include="Resources\Icons\icon.png" />
-		<Resource Include="Resources\Images\**" />
+		<Resource Include="Resources\Icons\*" />
+		<Resource Include="Resources\Images\*" />
 	</ItemGroup>
 
 </Project>

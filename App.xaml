@@ -5,8 +5,8 @@
              StartupUri="Views/AuthorizationView.xaml">
     <Application.Resources>
         <SolidColorBrush x:Key="MainBackgroundBrush" Color="#FFFFFF"/>
-        <SolidColorBrush x:Key="AdditionalBackgroundBrush" Color="#ABCFCE"/>
-        <SolidColorBrush x:Key="AccentBrush" Color="#546F94"/>
+        <SolidColorBrush x:Key="AdditionalBackgroundBrush" Color="#DAA520"/>
+        <SolidColorBrush x:Key="AccentBrush" Color="#B8860B"/>
 
         <Style x:Key="WindowStyle" TargetType="Window">
             <Setter Property="Background" Value="{StaticResource MainBackgroundBrush}"/>
@@ -16,7 +16,7 @@
 
         <Style x:Key="TextBlockStyle" TargetType="TextBlock">
             <Setter Property="Foreground" Value="Black"/>
-            <Setter Property="FontFamily" Value="Comic Sans MS"/>
+            <Setter Property="FontFamily" Value="Calibri"/>
             <Setter Property="FontSize" Value="14"/>
             <Setter Property="Margin" Value="0,3,0,3"/>
         </Style>

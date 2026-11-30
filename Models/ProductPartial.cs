@@ -32,14 +32,12 @@ namespace StroyMagazin.Models
             {
                 if (AvaibleQuantity == 0)
                 {
-                    return new SolidColorBrush(Colors.LightGray);
+                    return new SolidColorBrush(Colors.LightBlue);
                 }
-
-                if (Sale.HasValue && Sale.Value > 25)
+                if (Sale.HasValue && Sale.Value > 12)
                 {
-                    return (SolidColorBrush)new BrushConverter().ConvertFrom("#23E1EF")!;
+                    return (SolidColorBrush)new BrushConverter().ConvertFrom("#F4A460")!;
                 }
-
                 return new SolidColorBrush(Colors.White);
             }
         }

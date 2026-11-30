@@ -5,8 +5,8 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:StroyMagazin.Views"
         mc:Ignorable="d"
-        Title="Каталог товаров — Книжный магазин"
-        Icon="/Resources/Icons/icon.png"
+        Title="Каталог товаров — Строительный магазин"
+        Icon="/Resources/Icons/icon.jpg"
         Style="{StaticResource WindowStyle}"
         WindowStartupLocation="CenterScreen"
         Height="700" Width="1100">
@@ -21,7 +21,7 @@
         <Border Grid.Row="0" Background="{StaticResource AdditionalBackgroundBrush}" BorderBrush="{StaticResource AccentBrush}" BorderThickness="0,0,0,2" Padding="15,0">
             <Grid VerticalAlignment="Center">
                 <StackPanel Orientation="Horizontal" HorizontalAlignment="Left" VerticalAlignment="Center">
-                    <Image Source="/Resources/Icons/icon.png" Height="40" Margin="0,0,10,0"/>
+                    <Image Source="/Resources/Icons/icon.jpg" Height="40" Margin="0,0,10,0"/>
                     <TextBlock Text="Книжный магазин" FontSize="20" FontWeight="Bold" VerticalAlignment="Center" Style="{StaticResource TextBlockStyle}"/>
                 </StackPanel>
 
@@ -40,23 +40,25 @@
                 </StackPanel>
 
                 <StackPanel Margin="0,0,20,5">
-                    <TextBlock Text="Фильтр по скидке:" Style="{StaticResource TextBlockStyle}"/>
-                    <ComboBox x:Name="DiscountFilterComboBox" Width="180" Height="28" VerticalContentAlignment="Center" SelectionChanged="DiscountFilterComboBox_SelectionChanged">
-                        <ComboBoxItem Content="Все диапазоны" IsSelected="True"/>
-                        <ComboBoxItem Content="0-12,99%"/>
-                        <ComboBoxItem Content="13-16,99%"/>
-                        <ComboBoxItem Content="17% и более"/>
-                    </ComboBox>
+                    <TextBlock Text="Фильтр по производителю:" Style="{StaticResource TextBlockStyle}"/>
+                    <ComboBox x:Name="ManufacturerFilterComboBox" Width="220" Height="28"
+                        DisplayMemberPath="Name"
+                        SelectedValuePath="Id"
+                        VerticalContentAlignment="Center"
+                        SelectionChanged="ManufacturerFilterComboBox_SelectionChanged"/>
                 </StackPanel>
 
                 <StackPanel Margin="0,0,20,5">
                     <TextBlock Text="Сортировка:" Style="{StaticResource TextBlockStyle}"/>
-                    <ComboBox x:Name="SortComboBox" Width="230" Height="28" VerticalContentAlignment="Center" SelectionChanged="SortComboBox_SelectionChanged">
+                    <ComboBox x:Name="SortComboBox" Width="270" Height="28"
+                        VerticalContentAlignment="Center" SelectionChanged="SortComboBox_SelectionChanged">
                         <ComboBoxItem Content="Без сортировки" IsSelected="True"/>
                         <ComboBoxItem Content="Цена: по возрастанию"/>
                         <ComboBoxItem Content="Цена: по убыванию"/>
                         <ComboBoxItem Content="Количество на складе: по возрастанию"/>
                         <ComboBoxItem Content="Количество на складе: по убыванию"/>
+                        <ComboBoxItem Content="Действующая скидка: по возрастанию"/>
+                        <ComboBoxItem Content="Действующая скидка: по убыванию"/>
                     </ComboBox>
                 </StackPanel>
             </WrapPanel>

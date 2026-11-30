@@ -63,6 +63,10 @@ namespace StroyMagazin.Views
                         .Include(p => p.UnitNavigation)
                         .Include(p => p.OrderItems)
                         .ToList();
+                    var manufacturers = db.Publishers.OrderBy(p => p.Name).ToList();
+                    manufacturers.Insert(0, new Publisher { Id = 0, Name = "Все производители" });
+                    ManufacturerFilterComboBox.ItemsSource = manufacturers;
+                    ManufacturerFilterComboBox.SelectedIndex = 0;
                 }
 
                 _productsView = CollectionViewSource.GetDefaultView(_allProducts);
@@ -97,23 +101,13 @@ namespace StroyMagazin.Views
                 (product.SupplierNavigation?.Name != null && product.SupplierNavigation.Name.ToLower().Contains(search)) ||
                 (product.UnitNavigation?.Name != null && product.UnitNavigation.Name.ToLower().Contains(search));
 
-            int discount = product.Sale ?? 0;
-            bool matchesDiscount = true;
-
-            switch (DiscountFilterComboBox.SelectedIndex)
+            bool matchesManufacturer = true;
+            if (ManufacturerFilterComboBox.SelectedValue is long selectedManufacturerId && selectedManufacturerId != 0)
             {
-                case 1:
-                    matchesDiscount = discount >= 0 && discount < 13;
-                    break;
-                case 2:
-                    matchesDiscount = discount >= 13 && discount < 17;
-                    break;
-                case 3:
-                    matchesDiscount = discount >= 17;
-                    break;
+                matchesManufacturer = product.Manufacturer == selectedManufacturerId;
             }
 
-            return matchesSearch && matchesDiscount;
+            return matchesSearch && matchesManufacturer;
         }
 
         private void ApplyCurrentSort()
@@ -139,6 +133,12 @@ namespace StroyMagazin.Views
                 case 4:
                     _productsView.SortDescriptions.Add(new SortDescription("AvaibleQuantity", ListSortDirection.Descending));
                     break;
+                case 5:
+                    _productsView.SortDescriptions.Add(new SortDescription("Sale", ListSortDirection.Ascending));
+                    break;
+                case 6:
+                    _productsView.SortDescriptions.Add(new SortDescription("Sale", ListSortDirection.Descending));
+                    break;
             }
         }
 
@@ -147,7 +147,7 @@ namespace StroyMagazin.Views
             _productsView?.Refresh();
         }
 
-        private void DiscountFilterComboBox_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        private void ManufacturerFilterComboBox_SelectionChanged(object sender, SelectionChangedEventArgs e)
         {
             _productsView?.Refresh();
         }

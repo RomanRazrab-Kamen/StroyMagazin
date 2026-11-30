@@ -5,7 +5,7 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:StroyMagazin.Views"
         mc:Ignorable="d"
-         Icon="/Resources/Icons/icon.png"
+         Icon="/Resources/Icons/icon.jpg"
         Style="{StaticResource WindowStyle}"
         WindowStartupLocation="CenterOwner"
         ResizeMode="NoResize"
@@ -51,11 +51,11 @@
                 <TextBlock Text="Описание товара:" Style="{StaticResource TextBlockStyle}"/>
                 <TextBox x:Name="DescriptionTextBox" Height="60" TextWrapping="Wrap" AcceptsReturn="True" VerticalContentAlignment="Top" Padding="5" Margin="0,0,0,10" Style="{StaticResource TextBoxStyle}"/>
 
-                <TextBlock Text="Производитель (Издательство):" Style="{StaticResource TextBlockStyle}"/>
+                <TextBlock Text="Производитель:" Style="{StaticResource TextBlockStyle}"/>
                 <ComboBox x:Name="ManufacturerComboBox" DisplayMemberPath="Name" SelectedValuePath="Id" Height="28" Margin="0,0,0,10"/>
-
-                <TextBlock Text="Поставщик (Автор):" Style="{StaticResource TextBlockStyle}"/>
-                <ComboBox x:Name="SupplierComboBox" DisplayMemberPath="Name" SelectedValuePath="Id" Height="28" Margin="0,0,0,10"/>
+          
+                <TextBlock Text="Поставщик:" Style="{StaticResource TextBlockStyle}"/>
+                <TextBox x:Name="SupplierTextBox" Margin="0,0,0,10" Style="{StaticResource TextBoxStyle}"/>
 
                 <Grid Margin="0,0,0,10">
                     <Grid.ColumnDefinitions>
@@ -71,7 +71,10 @@
 
                     <StackPanel Grid.Column="2">
                         <TextBlock Text="Единица измерения:" Style="{StaticResource TextBlockStyle}"/>
-                        <ComboBox x:Name="UnitComboBox" DisplayMemberPath="Name" SelectedValuePath="Id" Height="28"/>
+                        <ComboBox x:Name="UnitComboBox" 
+                            DisplayMemberPath="Name"
+                            SelectedValuePath="Id" 
+                            Height="28"/>
                     </StackPanel>
                 </Grid>
 
