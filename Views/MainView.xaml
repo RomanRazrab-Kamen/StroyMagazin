@@ -1,0 +1,152 @@
+﻿<Window x:Class="StroyMagazin.Views.MainView"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:StroyMagazin.Views"
+        mc:Ignorable="d"
+        Title="Каталог товаров — Книжный магазин"
+        Icon="/Resources/Icons/icon.png"
+        Style="{StaticResource WindowStyle}"
+        WindowStartupLocation="CenterScreen"
+        Height="700" Width="1100">
+    <Grid Background="{StaticResource MainBackgroundBrush}">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="60"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <Border Grid.Row="0" Background="{StaticResource AdditionalBackgroundBrush}" BorderBrush="{StaticResource AccentBrush}" BorderThickness="0,0,0,2" Padding="15,0">
+            <Grid VerticalAlignment="Center">
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Left" VerticalAlignment="Center">
+                    <Image Source="/Resources/Icons/icon.png" Height="40" Margin="0,0,10,0"/>
+                    <TextBlock Text="Книжный магазин" FontSize="20" FontWeight="Bold" VerticalAlignment="Center" Style="{StaticResource TextBlockStyle}"/>
+                </StackPanel>
+
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
+                    <TextBlock x:Name="UserFioTextBlock" FontWeight="Bold" VerticalAlignment="Center" Margin="0,0,15,0" Style="{StaticResource TextBlockStyle}"/>
+                    <Button Content="Выйти" Click="LogoutButton_Click" Width="90" Height="32" Style="{StaticResource ButtonStyle}"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <Border x:Name="FilterPanel" Grid.Row="1" Padding="15,10" BorderThickness="0,0,0,1" Visibility="Collapsed">
+            <WrapPanel VerticalAlignment="Center">
+                <StackPanel Margin="0,0,20,5">
+                    <TextBlock Text="Поиск по всем текстовым полям:" Style="{StaticResource TextBlockStyle}"/>
+                    <TextBox x:Name="SearchTextBox" Width="260" Style="{StaticResource TextBoxStyle}" TextChanged="SearchTextBox_TextChanged"/>
+                </StackPanel>
+
+                <StackPanel Margin="0,0,20,5">
+                    <TextBlock Text="Фильтр по скидке:" Style="{StaticResource TextBlockStyle}"/>
+                    <ComboBox x:Name="DiscountFilterComboBox" Width="180" Height="28" VerticalContentAlignment="Center" SelectionChanged="DiscountFilterComboBox_SelectionChanged">
+                        <ComboBoxItem Content="Все диапазоны" IsSelected="True"/>
+                        <ComboBoxItem Content="0-12,99%"/>
+                        <ComboBoxItem Content="13-16,99%"/>
+                        <ComboBoxItem Content="17% и более"/>
+                    </ComboBox>
+                </StackPanel>
+
+                <StackPanel Margin="0,0,20,5">
+                    <TextBlock Text="Сортировка:" Style="{StaticResource TextBlockStyle}"/>
+                    <ComboBox x:Name="SortComboBox" Width="230" Height="28" VerticalContentAlignment="Center" SelectionChanged="SortComboBox_SelectionChanged">
+                        <ComboBoxItem Content="Без сортировки" IsSelected="True"/>
+                        <ComboBoxItem Content="Цена: по возрастанию"/>
+                        <ComboBoxItem Content="Цена: по убыванию"/>
+                        <ComboBoxItem Content="Количество на складе: по возрастанию"/>
+                        <ComboBoxItem Content="Количество на складе: по убыванию"/>
+                    </ComboBox>
+                </StackPanel>
+            </WrapPanel>
+        </Border>
+
+        <ListBox Grid.Row="2" x:Name="ProductsListBox" Margin="15"
+                 Background="Transparent"
+                 BorderThickness="0"
+                 MouseDoubleClick="ProductsListBox_MouseDoubleClick"
+                 HorizontalContentAlignment="Stretch"
+                 ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+            <ListBox.ItemContainerStyle>
+                <Style TargetType="ListBoxItem">
+                    <Setter Property="Background" Value="Transparent"/>
+                    <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+                    <Setter Property="BorderThickness" Value="0"/>
+                    <Setter Property="Padding" Value="0"/>
+                </Style>
+            </ListBox.ItemContainerStyle>
+            <ListBox.ItemTemplate>
+                <DataTemplate>
+                    <Border Background="{Binding CardBackground}"
+                            BorderBrush="Black"
+                            BorderThickness="1"
+                            Margin="0,5"
+                            Padding="10">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="160"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="130"/>
+                            </Grid.ColumnDefinitions>
+
+                            <Border Grid.Column="0" BorderBrush="Gray" BorderThickness="1" Width="140" Height="110" Background="White">
+                                <Image Source="{Binding ImagePath}" Stretch="Uniform"/>
+                            </Border>
+
+                            <StackPanel Grid.Column="1" Margin="15,0">
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Text="{Binding CategoryNavigation.Name}" FontWeight="Bold" FontSize="15" Style="{StaticResource TextBlockStyle}"/>
+                                    <TextBlock Text=" | " FontWeight="Bold" FontSize="15" Style="{StaticResource TextBlockStyle}"/>
+                                    <TextBlock Text="{Binding Name}" FontWeight="Bold" FontSize="15" Style="{StaticResource TextBlockStyle}"/>
+                                </StackPanel>
+
+                                <TextBlock Text="{Binding Description, StringFormat='Описание товара: {0}'}" TextWrapping="Wrap" Style="{StaticResource TextBlockStyle}"/>
+                                <TextBlock Text="{Binding ManufacturerNavigation.Name, StringFormat='Производитель: {0}'}" Style="{StaticResource TextBlockStyle}"/>
+                                <TextBlock Text="{Binding SupplierNavigation.Name, StringFormat='Поставщик: {0}'}" Style="{StaticResource TextBlockStyle}"/>
+
+                                <StackPanel Orientation="Horizontal" Margin="0,2">
+                                    <TextBlock Text="Цена: " Style="{StaticResource TextBlockStyle}"/>
+                                    <TextBlock Text="{Binding Price, StringFormat='{}{0:N2} руб.'}"
+                                               Foreground="Red"
+                                               TextDecorations="Strikethrough"
+                                               Visibility="{Binding OldPriceVisibility}"
+                                               Margin="0,3,8,3"
+                                               Style="{StaticResource TextBlockStyle}"/>
+                                    <TextBlock Text="{Binding FinalPrice, StringFormat='{}{0:N2} руб.'}"
+                                               Foreground="Black"
+                                               FontWeight="Bold"
+                                               Style="{StaticResource TextBlockStyle}"/>
+                                </StackPanel>
+
+                                <TextBlock Text="{Binding UnitNavigation.Name, StringFormat='Единица измерения: {0}'}" Style="{StaticResource TextBlockStyle}"/>
+                                <TextBlock Text="{Binding AvaibleQuantity, StringFormat='Количество на складе: {0}'}" Style="{StaticResource TextBlockStyle}"/>
+                            </StackPanel>
+
+                            <Border Grid.Column="2" BorderBrush="Black" BorderThickness="1,0,0,0" Padding="10,0">
+                                <TextBlock Text="{Binding DiscountText}"
+                                           FontSize="15"
+                                           FontWeight="Bold"
+                                           TextAlignment="Center"
+                                           VerticalAlignment="Center"
+                                           HorizontalAlignment="Center"
+                                           Style="{StaticResource TextBlockStyle}"/>
+                            </Border>
+                        </Grid>
+                    </Border>
+                </DataTemplate>
+            </ListBox.ItemTemplate>
+        </ListBox>
+
+        <Border x:Name="BottomActionPanel" Grid.Row="3" Background="{StaticResource AdditionalBackgroundBrush}" BorderBrush="{StaticResource AccentBrush}" BorderThickness="0,2,0,0" Padding="15,10" Visibility="Collapsed">
+            <Grid>
+                <Button x:Name="OrdersButton" Content="Заказы" Click="OrdersButton_Click" Width="140" Height="35" HorizontalAlignment="Left" Style="{StaticResource ButtonStyle}"/>
+
+                <StackPanel x:Name="AdminButtonsPanel" Orientation="Horizontal" HorizontalAlignment="Right" Visibility="Collapsed">
+                    <Button Content="Добавить товар" Click="AddProductButton_Click" Width="150" Height="35" Margin="0,0,10,0" Style="{StaticResource ButtonStyle}"/>
+                    <Button Content="Удалить товар" Click="DeleteProductButton_Click" Width="150" Height="35" Style="{StaticResource ButtonStyle}"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+    </Grid>
+</Window>
